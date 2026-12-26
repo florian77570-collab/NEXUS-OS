@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<meta name="description" content="NEXUS, ton espace gaming personnel.">
+<title>NEXUS — Gaming Environment</title>
+<style>
+:root{
+ --bg:#080a12;--surface:#101522;--surface2:#151c2d;--surface3:#1b2440;
+ --line:rgba(193,204,255,.11);--text:#f4f6ff;--muted:#929bb4;
+ --accent:#8b6cff;--accent2:#4bdcff;--good:#5de0a5;--warn:#ffcb78;
+ --shadow:0 18px 55px #0005;--radius:20px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% -15%,#30215b 0,transparent 36%),radial-gradient(ellipse at 0% 75%,#102b39 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}
+.app{min-height:100vh;display:grid;grid-template-columns:258px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;padding:25px 17px 18px;border-right:1px solid var(--line);background:#080b14d9;backdrop-filter:blur(20px);display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 9px 28px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#080a12;font-weight:1000;font-size:23px;box-shadow:0 8px 30px color-mix(in srgb,var(--accent) 42%,transparent)}
+.brand strong{font-size:18px;letter-spacing:3px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.nav-label{color:#69738c;font-size:10px;font-weight:850;letter-spacing:1.8px;padding:0 12px;margin:12px 0 8px}
+nav{display:grid;gap:5px}.nav-btn{border:1px solid transparent;background:transparent;text-align:left;padding:12px 13px;border-radius:13px;color:#aab2c8;display:flex;align-items:center;gap:13px;transition:.18s}
+.nav-btn:hover,.nav-btn.active{background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 23%,transparent),#4bdcff08);border-color:color-mix(in srgb,var(--accent) 38%,transparent);color:white}
+.nav-btn.active{box-shadow:inset 3px 0 var(--accent)}.nav-icon{width:20px;text-align:center;font-size:17px}
+.side-bottom{margin-top:auto;border:1px solid var(--line);background:linear-gradient(145deg,#151b2a,#0e1320);padding:14px;border-radius:15px}
+.side-bottom p{margin:4px 0 0;color:var(--muted);font-size:11px}
+main{width:100%;max-width:1600px;margin:auto;padding:28px clamp(18px,4vw,55px) 55px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:29px}
+.eyebrow{color:var(--accent2);font-size:10px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:7px 0 5px;letter-spacing:-1.3px}
+.subtitle{margin:0;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{width:42px;height:42px;border:1px solid var(--line);background:#ffffff08;border-radius:13px;font-size:17px}
+.profile{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#ffffff08;border-radius:14px;padding:6px 11px 6px 6px}
+.avatar{width:29px;height:29px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#080a12;font-weight:900}
+.profile small{display:block;color:var(--muted);font-size:10px}
+.status{border:1px solid #5de0a538;background:#5de0a510;color:var(--good);padding:7px 11px;border-radius:99px;font-size:11px;white-space:nowrap}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:25px;padding:clamp(23px,4vw,36px);min-height:240px;display:flex;align-items:center;background:linear-gradient(110deg,#261d48 0%,#17182d 53%,#102a37 100%);box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff1b;border-radius:50%;right:5%;top:-155px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff05,0 0 0 90px #ffffff03}
+.hero:after{content:"N";position:absolute;right:13%;top:-88px;font-size:330px;font-weight:1000;line-height:1;color:#ffffff08;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:620px}.hero h2{font-size:clamp(27px,3.5vw,39px);line-height:1.1;margin:10px 0}.hero p{color:#c1c6dc;max-width:520px;margin:0 0 21px}
+.primary,.secondary{border:0;border-radius:12px;padding:11px 16px;font-weight:800;transition:.18s}.primary{background:linear-gradient(100deg,var(--accent),#668eff);color:white;box-shadow:0 9px 25px color-mix(in srgb,var(--accent) 34%,transparent)}.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.secondary{background:#ffffff0b;border:1px solid var(--line);color:#dce1f3}.secondary:hover{background:#ffffff14}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:17px 0 28px}
+.stat,.panel{background:linear-gradient(145deg,#151b2aeb,#0f1421eb);border:1px solid var(--line);border-radius:18px;padding:17px}
+.stat span{color:var(--muted);font-size:10px;letter-spacing:.7px}.stat strong{display:block;font-size:25px;margin-top:4px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 13px}.section-head h3{margin:0;font-size:17px}.section-head small{color:var(--muted)}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.game{min-height:190px;position:relative;overflow:hidden;border-radius:19px;border:1px solid var(--line);padding:17px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(145deg,#2c3c63,#151a2a)}
+.game.roblox{background:linear-gradient(145deg,#31535a,#151a2a)}.game.minecraft{background:linear-gradient(145deg,#57416b,#171725)}.game.steam{background:linear-gradient(145deg,#35465c,#111b2b)}
+.game:before{content:"";position:absolute;width:175px;height:175px;border:1px solid #ffffff20;border-radius:50%;right:-42px;top:-83px;box-shadow:0 0 0 22px #ffffff08,0 0 0 46px #ffffff05}
+.game>*{position:relative}.game .tag{font-size:9px;color:#d3d9ee;text-transform:uppercase;letter-spacing:1.6px}.game strong{font-size:21px;margin:5px 0 1px}.game small{color:#c0c8dc}.game-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.game-actions button{background:#ffffff13;border:1px solid #ffffff24;border-radius:9px;padding:7px 10px;font-size:11px}
+.columns{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:15px}
+.panel h3{margin:0 0 13px;font-size:15px}.line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:12px}.line span:last-child{color:var(--muted);text-align:right}
+.muted{color:var(--muted)}.note{font-size:11px;line-height:1.6;color:var(--muted)}
+.progress{height:7px;background:#ffffff12;border-radius:9px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;width:28%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:9px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0}.search{flex:1;min-width:190px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--text);outline:none}.search:focus{border-color:var(--accent)}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.catalog-item{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:16px}.catalog-item h3{margin:0 0 4px}.catalog-item p{margin:0 0 13px;color:var(--muted);font-size:12px}
+.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.metric{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.metric b{display:block;font-size:24px;margin-top:4px}.metric small{color:var(--muted)}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.setting{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.setting h3{margin:0 0 6px;font-size:15px}.setting p{margin:0 0 14px;color:var(--muted);font-size:12px}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:31px;height:31px;border:2px solid #ffffff45;border-radius:50%;padding:0}.swatch[aria-pressed=true]{outline:2px solid white;outline-offset:3px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.toggle{appearance:none;width:42px;height:24px;background:#3a4359;border-radius:20px;position:relative;cursor:pointer;transition:.2s}.toggle:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}.toggle:checked{background:var(--accent)}.toggle:checked:before{transform:translateX(18px)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#20283a;border:1px solid #ffffff20;padding:12px 16px;border-radius:12px;transition:.25s;pointer-events:none;box-shadow:0 12px 35px #0008;z-index:20;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
+@media(max-width:980px){.app{grid-template-columns:78px minmax(0,1fr)}.sidebar{padding:22px 10px}.brand{justify-content:center;padding:0 0 25px}.brand>div:last-child,.nav-label,.nav-text,.side-bottom{display:none}.nav-btn{justify-content:center;padding:13px 5px}.nav-icon{font-size:19px}.game-grid,.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.app{display:block}.sidebar{position:sticky;height:auto;padding:9px 12px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;justify-content:space-between}.brand{gap:8px;padding:0}.brand>div:last-child{display:block}.brand strong{font-size:14px}.brand small{font-size:8px}.logo{width:35px;height:35px}nav{display:flex;gap:2px}.nav-btn{padding:9px;border-radius:10px}.nav-text{display:none}.nav-icon{font-size:16px}.nav-btn:nth-child(n+5){display:none}main{padding:22px 14px 35px}.topbar{margin-bottom:20px}.top-actions .status{display:none}.profile{padding:5px}.profile>span:last-child{display:none}.hero{padding:22px;min-height:230px}.hero:after{font-size:230px;right:-4%;top:-45px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.stat span{font-size:9px}.game-grid,.catalog-grid,.columns,.settings-grid{grid-template-columns:1fr}.game{min-height:155px}.metric-grid{gap:8px}.metric{padding:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">N</div><div><strong>NEXUS</strong><small>GAMING ENVIRONMENT</small></div></div>
+ <div style="flex:1">
+  <div class="nav-label">ESPACE DE JEU</div>
+  <nav>
+   <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span><span class="nav-text">Accueil</span></button>
+   <button class="nav-btn" data-page="library"><span class="nav-icon">▦</span><span class="nav-text">Bibliothèque</span></button>
+   <button class="nav-btn" data-page="discover"><span class="nav-icon">✧</span><span class="nav-text">Découvrir</span></button>
+   <button class="nav-btn" data-page="boost"><span class="nav-icon">◈</span><span class="nav-text">NEXUS Boost</span></button>
+   <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span><span class="nav-text">Paramètres</span></button>
+  </nav>
+ </div>
+ <div class="side-bottom"><strong>ÉDITION 0.2</strong><p>Une nouvelle génération de gaming commence ici.</p></div>
+</aside>
+<main>
+ <header class="topbar">
+  <div><div class="eyebrow">TON ESPACE. TES JEUX. TON UNIVERS.</div><h1 id="pageTitle">Bienvenue sur NEXUS.</h1><p class="subtitle" id="pageSubtitle">Tout ton univers gaming, réuni au même endroit.</p></div>
+  <div class="top-actions"><span class="status">● Prototype v0.2</span><button class="icon-btn" id="quickSettings" title="Paramètres">⚙</button><div class="profile"><div class="avatar">F</div><span>Joueur<small>Profil local</small></span></div></div>
+ </header>
+
+ <section class="page active" id="page-home">
+  <div class="hero"><div class="hero-content"><div class="eyebrow">NEXUS OS · ÉDITION 0.2</div><h2>Le jeu commence ici.</h2><p>Retrouve tes jeux, explore ton espace et prépare ton PC pour tes prochaines sessions. NEXUS évolue avec toi.</p><button class="primary" data-go="library">Ouvrir ma bibliothèque&nbsp; →</button></div></div>
+  <div class="stats">
+   <div class="stat"><span>JEUX SUIVIS</span><strong id="gameCount">03</strong></div>
+   <div class="stat"><span>VERSION</span><strong>0.2</strong></div>
+   <div class="stat"><span>ÉTAT DE L'INTERFACE</span><strong style="color:var(--good)">En ligne</strong></div>
+  </div>
+  <div class="section-head"><h3>Accès rapide</h3><small>Ton espace gaming</small></div>
+  <div class="game-grid">
+   <article class="game"><span class="tag">Battle Royale</span><strong>Fortnite</strong><small>Epic Games</small><div class="game-actions"><button data-launch="Fortnite">Ouvrir la page officielle ↗</button><button data-add="Fortnite">+ Suivre</button></div></article>
+   <article class="game roblox"><span class="tag">Création & aventure</span><strong>Roblox</strong><small>Roblox Corporation</small><div class="game-actions"><button data-launch="Roblox">Ouvrir la page officielle ↗</button><button data-add="Roblox">+ Suivre</button></div></article>
+   <article class="game minecraft"><span class="tag">Sandbox</span><strong>Minecraft</strong><small>Mojang Studios</small><div class="game-actions"><button data-launch="Minecraft">Ouvrir la page officielle ↗</button><button data-add="Minecraft">+ Suivre</button></div></article>
+  </div>
+  <div class="columns">
+   <div class="panel"><h3>Centre de performances</h3><div class="line"><span>Surveillance matérielle</span><span>À connecter</span></div><div class="line"><span>Mode Gaming</span><span>En développement</span></div><div class="line"><span>Diagnostic système</span><span>En développement</span></div><p class="note">Les données réelles du CPU, du GPU, de la RAM et des FPS nécessiteront un compagnon natif installé sur Windows. Cette interface web ne modifie aucun réglage système.</p></div>
+   <div class="panel"><h3>Progression du projet</h3><div style="display:flex;justify-content:space-between;font-size:12px"><span>Interface & navigation</span><b style="color:var(--good)">Prototype</b></div><div class="progress"><i></i></div><p class="note" style="margin-top:13px">Prochaine étape : relier l'interface à un moteur natif sécurisé et tester sur ton matériel.</p></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-library">
+  <div class="section-head"><h3>Ta bibliothèque</h3><small id="libraryCount">3 jeux suivis</small></div>
+  <div class="toolbar"><input class="search" id="gameSearch" placeholder="Rechercher un jeu..."><button class="secondary" id="resetGames">Réinitialiser</button></div>
+  <div class="catalog-grid" id="libraryGrid"></div>
+  <p class="note" style="margin-top:15px">NEXUS ne télécharge pas les jeux lui-même pour le moment. Les boutons ouvrent les sites officiels des éditeurs. Les installations, comptes et licences restent gérés par leurs plateformes.</p>
+ </section>
+
+ <section class="page" id="page-discover">
+  <div class="section-head"><h3>Découvrir</h3><small>Plateformes de jeux</small></div>
+  <div class="catalog-grid">
+   <article class="catalog-item"><div class="eyebrow">BOUTIQUE PC</div><h3>Steam</h3><p>Découvre et installe des jeux PC via la plateforme officielle.</p><button class="secondary" data-url="https://store.steampowered.com/">Visiter Steam ↗</button></article>
+   <article class="catalog-item"><div class="eyebrow">JEUX PC</div><h3>Epic Games Store</h3><p>Retrouve Fortnite et le catalogue Epic Games.</p><button class="secondary" data-url="https://store.epicgames.com/">Visiter Epic ↗</button></article>
+   <article class="catalog-item"><div class="eyebrow">JEUX & CRÉATION</div><h3>Roblox</h3><p>Explore les expériences et le créateur Roblox.</p><button class="secondary" data-url="https://www.roblox.com/">Visiter Roblox ↗</button></article>
+   <article class="catalog-item"><div class="eyebrow">SANDBOX</div><h3>Minecraft</h3><p>Retrouve les éditions et le launcher officiel.</p><button class="secondary" data-url="https://www.minecraft.net/">Visiter Minecraft ↗</button></article>
+   <article class="catalog-item"><div class="eyebrow">JEUX PC</div><h3>GOG</h3><p>Découvre le catalogue de jeux de GOG.</p><button class="secondary" data-url="https://www.gog.com/">Visiter GOG ↗</button></article>
+   <article class="catalog-item"><div class="eyebrow">JEUX PC</div><h3>EA app</h3><p>Accède aux jeux et services EA.</p><button class="secondary" data-url="https://www.ea.com/ea-app">Visiter EA ↗</button></article>
+  </div>
+ </section>
+
+ <section class="page" id="page-boost">
+  <div class="section-head"><h3>NEXUS Boost</h3><small>Laboratoire de performances</small></div>
+  <div class="panel" style="margin-bottom:14px"><div class="eyebrow">ÉTAT ACTUEL</div><h2 style="margin:7px 0">Le diagnostic arrive bientôt.</h2><p class="muted" style="margin:0">Cette version prépare le tableau de bord. Pour lire les vraies statistiques et agir sur Windows, nous développerons un petit programme compagnon natif, avec des autorisations claires.</p></div>
+  <div class="metric-grid">
+   <div class="metric"><small>PROCESSEUR · CPU</small><b>Non connecté</b><span class="note">Mesure native à venir</span></div>
+   <div class="metric"><small>CARTE GRAPHIQUE · GPU</small><b>Non connectée</b><span class="note">Mesure native à venir</span></div>
+   <div class="metric"><small>MÉMOIRE · RAM</small><b>Non connectée</b><span class="note">Mesure native à venir</span></div>
+   <div class="metric"><small>FRÉQUENCE · FPS</small><b>Non disponible</b><span class="note">Dépend du jeu et de son support</span></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h3>Nos principes d'optimisation</h3><div class="line"><span>Mesurer avant de modifier</span><span style="color:var(--good)">Activé</span></div><div class="line"><span>Ne jamais désactiver la sécurité Windows</span><span style="color:var(--good)">Prioritaire</span></div><div class="line"><span>Créer un point de restauration avant les changements</span><span style="color:var(--good)">Prévu</span></div></div>
+ </section>
+
+ <section class="page" id="page-settings">
+  <div class="section-head"><h3>Personnalisation</h3><small>Configure ton NEXUS</small></div>
+  <div class="settings-grid">
+   <div class="setting"><h3>Couleur principale</h3><p>Choisis la couleur qui signe ton interface.</p><div class="swatches"><button class="swatch" style="background:#8b6cff" data-color="#8b6cff" aria-label="Violet" aria-pressed="true"></button><button class="swatch" style="background:#20b9d5" data-color="#20b9d5" aria-label="Cyan" aria-pressed="false"></button><button class="swatch" style="background:#e05b9d" data-color="#e05b9d" aria-label="Rose" aria-pressed="false"></button><button class="swatch" style="background:#35bd83" data-color="#35bd83" aria-label="Vert" aria-pressed="false"></button><button class="swatch" style="background:#e39a42" data-color="#e39a42" aria-label="Orange" aria-pressed="false"></button></div></div>
+   <div class="setting"><h3>Préférences</h3><p>Options de l'interface locale.</p><div class="toggle-row"><span>Animations de l'interface</span><input class="toggle" type="checkbox" id="animations" checked></div><div class="toggle-row"><span>Effets lumineux</span><input class="toggle" type="checkbox" id="glow" checked></div></div>
+   <div class="setting"><h3>Profil joueur</h3><p>Ton nom affiché sur cette interface.</p><input class="search" id="playerName" maxlength="20" placeholder="Ton pseudo"><button class="secondary" id="saveName" style="margin-top:10px">Enregistrer le pseudo</button></div>
+   <div class="setting"><h3>À propos</h3><p>NEXUS est un projet personnel en développement.</p><div class="line"><span>Version de l'interface</span><b>0.2.0</b></div><div class="line"><span>Type</span><span>Prototype web</span></div><div class="line"><span>Système hôte</span><span>À déterminer</span></div></div>
+  </div>
+ </section>
+ <footer class="note" style="margin-top:25px">NEXUS OS est un nom de projet. Cette version est une interface web expérimentale, pas encore un système d'exploitation autonome.</footer>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const official={
+ Fortnite:"https://store.epicgames.com/p/fortnite",Roblox:"https://www.roblox.com/download",Minecraft:"https://www.minecraft.net/download",Steam:"https://store.steampowered.com/"
+};
+const defaults=["Fortnite","Roblox","Minecraft"];
+let followed=JSON.parse(localStorage.getItem("nexus-followed")||"null")||defaults.slice();
+const descriptions={Fortnite:"Battle Royale · Epic Games",Roblox:"Création & aventure · Roblox",Minecraft:"Sandbox · Mojang Studios"};
+const toast=document.getElementById("toast");let toastTimer;
+function notify(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600)}
+function go(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const titles={home:["Bienvenue sur NEXUS.","Tout ton univers gaming, réuni au même endroit."],library:["Ta bibliothèque.","Tes jeux favoris, rassemblés dans un seul espace."],discover:["Découvrir.","Accède aux plateformes officielles de tes jeux."],boost:["NEXUS Boost.","Comprendre les performances avant de les optimiser."],settings:["Paramètres.","Personnalise ton expérience NEXUS."]};
+ document.getElementById("pageTitle").textContent=titles[page][0];document.getElementById("pageSubtitle").textContent=titles[page][1];
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+document.getElementById("quickSettings").addEventListener("click",()=>go("settings"));
+function saveFollowed(){localStorage.setItem("nexus-followed",JSON.stringify(followed));renderLibrary();document.getElementById("gameCount").textContent=String(followed.length).padStart(2,"0")}
+function renderLibrary(){
+ const q=(document.getElementById("gameSearch")?.value||"").toLowerCase();
+ const grid=document.getElementById("libraryGrid");grid.innerHTML="";
+ const names=followed.filter(n=>n.toLowerCase().includes(q));
+ document.getElementById("libraryCount").textContent=followed.length+" jeu"+(followed.length>1?"x":"")+" suivi"+(followed.length>1?"s":"");
+ if(!names.length){grid.innerHTML='<div class="empty">Aucun jeu trouvé. Essaie une autre recherche.</div>';return}
+ names.forEach(name=>{
+  const card=document.createElement("article");card.className="catalog-item";
+  const title=document.createElement("h3");title.textContent=name;
+  const desc=document.createElement("p");desc.textContent=descriptions[name]||"Jeu ajouté à ta bibliothèque";
+  const launch=document.createElement("button");launch.className="secondary";launch.textContent="Page officielle ↗";launch.addEventListener("click",()=>openGame(name));
+  const remove=document.createElement("button");remove.className="secondary";remove.style.marginLeft="7px";remove.textContent="Retirer";remove.addEventListener("click",()=>{followed=followed.filter(x=>x!==name);saveFollowed();notify(name+" retiré de la bibliothèque.")});
+  card.append(title,desc,launch,remove);grid.append(card);
+ });
+}
+function openGame(name){const url=official[name];if(url)window.open(url,"_blank","noopener,noreferrer");else notify("Ajoute le lien officiel de ce jeu dans une prochaine version.")}
+document.querySelectorAll("[data-launch]").forEach(b=>b.addEventListener("click",()=>openGame(b.dataset.launch)));
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const name=b.dataset.add;if(!followed.includes(name)){followed.push(name);saveFollowed();notify(name+" ajouté à ta bibliothèque.")}else notify(name+" est déjà dans ta bibliothèque.")}));
+document.querySelectorAll("[data-url]").forEach(b=>b.addEventListener("click",()=>window.open(b.dataset.url,"_blank","noopener,noreferrer")));
+document.getElementById("gameSearch").addEventListener("input",renderLibrary);
+document.getElementById("resetGames").addEventListener("click",()=>{followed=defaults.slice();saveFollowed();notify("Bibliothèque réinitialisée.")});
+document.querySelectorAll("[data-color]").forEach(b=>b.addEventListener("click",()=>{const color=b.dataset.color;document.documentElement.style.setProperty("--accent",color);localStorage.setItem("nexus-accent",color);document.querySelectorAll("[data-color]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))}));
+const savedColor=localStorage.getItem("nexus-accent");if(savedColor){document.documentElement.style.setProperty("--accent",savedColor);document.querySelectorAll("[data-color]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===savedColor)))}
+document.getElementById("saveName").addEventListener("click",()=>{const name=document.getElementById("playerName").value.trim();if(!name){notify("Entre un pseudo avant d'enregistrer.");return}localStorage.setItem("nexus-name",name);document.querySelector(".profile span").innerHTML="";document.querySelector(".profile span").textContent=name;const small=document.createElement("small");small.textContent="Profil local";document.querySelector(".profile span").append(small);notify("Pseudo enregistré sur cet appareil.")});
+const savedName=localStorage.getItem("nexus-name");if(savedName){document.getElementById("playerName").value=savedName;document.querySelector(".profile span").childNodes[0].textContent=savedName}
+document.getElementById("animations").addEventListener("change",e=>{document.documentElement.style.setProperty("--anim",e.target.checked?"1":"0");document.querySelectorAll(".page").forEach(p=>p.style.animation=e.target.checked?"fade .25s ease":"none");notify(e.target.checked?"Animations activées.":"Animations réduites.")});
+document.getElementById("glow").addEventListener("change",e=>{document.querySelector(".logo").style.boxShadow=e.target.checked?"0 8px 30px color-mix(in srgb,var(--accent) 42%,transparent)":"none";notify(e.target.checked?"Effets lumineux activés.":"Effets lumineux désactivés.")});
+renderLibrary();
+</script>
+</body>
+</html>
